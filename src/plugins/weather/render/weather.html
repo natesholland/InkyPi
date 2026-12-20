@@ -10,7 +10,6 @@
   {% endif %}
   <!-- Current Date -->
   <div class="header">
-    <div class="title">{{ title }}</div>
     <div class="current-date">{{ current_date }}</div>
   </div>
 
@@ -22,6 +21,9 @@
         <div class="current-weather">
           <div class="current-temp">{{ current_temperature }}<span class="temperature-unit">{{temperature_unit}}</span></div>
           <div class="feels-like">Feels Like {{ feels_like }}{% if units != "standard" %}°{% endif %}</div>
+          {% if forecast[0].get('rain_chance') is not none %}
+          <div class="rain-chance">Rain: {{ forecast[0].get('rain_chance') }}%</div>
+          {% endif %}
           <div class="min-max">{{ forecast[0].high }}{% if units != "standard" %}°{% endif %} / {{ forecast[0].low }}{% if units != "standard" %}°{% endif %}</div>
         </div>
     </div>
@@ -29,7 +31,7 @@
     <!-- Data Points Grid (Sunset, Wind, UV, etc.) -->
     {% if plugin_settings.displayMetrics and  plugin_settings.displayMetrics == "true" %}
     <div class="data-points">
-      {% for dp in data_points %}
+      {% for dp in data_points if dp.label not in ["Air Quality", "Visibility", "Pressure"] %}
         <div class="data-point column-container">
           <div class="data-point-img-container">
             <img class="data-point-icon" src="{{dp.icon}}" alt="{{ dp.label }}">
@@ -64,9 +66,13 @@
         <div class="forecast-day-name">{{ day.day }}</div>
         <img class="forecast-icon" src="{{day.icon}}" alt="{{ day.day }} Weather Icon">
         <div class="forecast-temps">
-          <span class="high">{{ day.high }}{% if units != "standard" %}°{% endif %}</span> /
-          <span class="low">{{ day.low }}{% if units != "standard" %}°{% endif %}</span>
+          <span class="high">{{ day.high }}{% if units != "standard" %}°{% endif %}</span>/<span class="low">{{ day.low }}{% if units != "standard" %}°{% endif %}</span>
         </div>
+        {% if day.get('rain_chance') is not none %}
+        <div class="forecast-rain"{% if day.get('rain_chance') == 0 %} style="visibility: hidden;"{% endif %}>
+          <svg class="rain-drop-icon" viewBox="0 0 12 16" aria-hidden="true"><path d="M6 0C6 0 0 7.2 0 10.6C0 13.6 2.7 16 6 16C9.3 16 12 13.6 12 10.6C12 7.2 6 0 6 0Z"/></svg>{{ day.get('rain_chance') }}%
+        </div>
+        {% endif %}
         {% if plugin_settings.moonPhase and plugin_settings.moonPhase == "true" %}
         <div class="separator"></div>
         <div class="moon-phase-container">
@@ -184,27 +190,23 @@
           tension: 0.5
         },
         {
-          type: 'bar',
+          type: 'line',
           label: 'Precipitation Probability',
           data: precipitation,
-          borderColor: 'rgba(26, 111, 176, 1)', // Semi-transparent blue
-          borderWidth: {
-            top: 2,
-            right: 0,
-            bottom: 0,
-            left: 0
-          },
+          borderColor: '#0047AB',
+          backgroundColor: '#0047AB',
+          borderWidth: 3,
+          pointRadius: 0,
           yAxisID: 'y1',
-          barPercentage: 1.0, // Ensures full width
-          categoryPercentage: 1.0,  // Ensures full width
-          fill: true, // Enable filling the area under the line
+          fill: false,
+          tension: 0.4,
         }
       ]
       },
       options: {
         layout: {
 		  padding: {
-		    top: {% if plugin_settings.displayGraphIcons == "true" %}3{% else %}0{% endif %},
+		    top: {% if plugin_settings.displayGraphIcons == "true" %}8{% else %}6{% endif %},
 		    bottom: {% if plugin_settings.displayGraphIcons == "true" %}11{% else %}0{% endif %}
 		  }
         },
@@ -222,7 +224,9 @@
               minRotation: 0, // Prevent label rotation
               color: "{{ plugin_settings.textColor }}",
               font: {
-                family: 'Jost'
+                family: 'Jost',
+                size: 13,
+                weight: 'bold'
               }
             },
             grid: {
@@ -239,7 +243,9 @@
               padding: 5,
               color: "{{ plugin_settings.textColor }}",
               font: {
-                family: 'Jost'
+                family: 'Jost',
+                size: 15,
+                weight: 'bold'
               },
               autoSkip: false,
               callback: function(value, index, values) {
@@ -256,10 +262,12 @@
             position: 'right',
             grid: { display: false },
             ticks: {
-              padding: 0,
+              padding: 4,
               color: "{{ plugin_settings.textColor }}",
               font: {
-                family: 'Jost'
+                family: 'Jost',
+                size: 15,
+                weight: 'bold'
               },
               autoSkip: false,
               callback: function(value, index, values) {
@@ -299,13 +307,6 @@
 
     // Update the chart to apply the gradient
     chart.data.datasets[0].backgroundColor = tempGradient;
-
-    // Create gradient based on y-axis values
-    const precipitationGradient = ctx.createLinearGradient(0, gradientStart, 0, gradientEnd);
-    precipitationGradient.addColorStop(0, 'rgba(26, 111, 176, 0.8)'); // Top of the gradient (max temperature)
-    precipitationGradient.addColorStop(1, 'rgba(194, 223, 246, 0)'); // Bottom of the gradient (min temperature)
-
-    chart.data.datasets[1].backgroundColor = precipitationGradient;
 
     chart.update();
   });

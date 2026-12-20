@@ -17,7 +17,7 @@
 }
 
 .header {
-  height: 15dvh;
+  height: 5dvh;
   width: 100%;
   display: flex;
   flex-direction: column;
@@ -39,18 +39,8 @@
   position: relative;
 }
 
-.title {
-  font-size: min(50cqh, 8cqi);
-  text-align: center;
-  align-content: end;
-  width: 100%;
-  font-weight: bold;
-  line-height: 102%;
-  height: 100%;
-}
-
 .current-date {
-  font-size: min(30cqh, 6cqi);
+  font-size: min(85cqh, 6cqi);
   text-align: center;
   align-content: end;
   width: 100%;
@@ -90,17 +80,18 @@
 }
 
 .current-temp {
-  font-size: 45cqmin;
+  font-size: 40cqmin;
+  line-height: 1;
   text-align: center;
   align-content: end;
   position: relative;
-  height: 50%;
+  margin-bottom: 3cqmin;
 }
 
 .temperature-unit {
   font-size: 0.4em;
   position: absolute;
-  top: 0.6em;
+  top: 0.15em;
 }
 
 
@@ -182,7 +173,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 1dvh 1vw;
+  padding: 1dvh 0.6vw;
   border: 1px solid;
   border-radius: 1.2vw;
   min-width: 0;
@@ -216,13 +207,33 @@
 }
 
 .forecast-temps {
-  flex: 1;
+  flex: 0 0 auto;
   text-align: center;
   white-space: nowrap;
   min-height: 0;
   min-width: 0;
-  height: 100%;
-  font-size: min(3dvh, 2.5vw);
+  font-size: min(3dvh, 3.7vw);
+  line-height: 1.1;
+}
+
+.forecast-rain {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2em;
+  white-space: nowrap;
+  font-size: min(2.6dvh, 3.3vw);
+  font-weight: bold;
+  color: #0047AB;
+  line-height: 1.1;
+}
+
+.rain-drop-icon {
+  width: 0.65em;
+  height: 0.85em;
+  fill: #0047AB;
+  flex-shrink: 0;
 }
 
 .low .high {
@@ -275,14 +286,15 @@
   font-size: 12cqmin;
   text-align: center;
   position: relative;
-  line-height: 140%;
+  line-height: 125%;
 }
 
-.feels-like {
+.feels-like,
+.rain-chance {
   font-size: 10cqmin;
   text-align: center;
   position: relative;
-  line-height: 140%;
+  line-height: 125%;
 }
 
 @media (max-aspect-ratio: 1) {
@@ -297,14 +309,70 @@
     width: 100%;
   }
 
+  .forecast {
+    height: 22dvh;
+    align-items: stretch;
+  }
+
+  .forecast-day {
+    height: 100%;
+    justify-content: space-between;
+    padding: 1.2dvh 0.6vw;
+    gap: 0.4dvh;
+  }
+
+  .forecast-day-name {
+    flex: 0 0 auto;
+    height: auto;
+  }
+
+  .forecast-icon {
+    flex: 1 1 auto;
+    height: auto;
+    max-height: 10dvh;
+  }
+
   .data-points {
-    grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: repeat(5, 1fr);
+    grid-template-rows: 1fr;
+    gap: 0.5vh 0.5vw;
     width: 100%;
   }
 
   .data-point {
-    height: 7dvh;
+    height: 11dvh;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3dvh;
+  }
+
+  .data-point-img-container {
+    width: 100%;
+    height: 3.5dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .data-point-icon {
+    width: auto;
+    height: 100%;
+  }
+
+  .data-point-data {
+    width: 100%;
+    height: auto;
+    flex: 1;
+  }
+
+  .data-point-label {
+    font-size: min(32cqh, 15cqi);
+  }
+
+  .data-point-measurement,
+  .wind-arrow-symbol {
+    font-size: min(44cqh, 20cqi);
   }
 
 }
