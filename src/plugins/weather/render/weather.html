@@ -183,8 +183,8 @@
           type: 'line',
           label: 'Hourly Temperature',
           data: temperatures,
-          borderColor: 'rgba(241, 122, 36, 0.9)', // Line color
-          borderWidth: 2,
+          borderColor: '#C85500', // Deep orange line color for e-ink contrast
+          borderWidth: 2.5,
           pointRadius: 0, // Hide points
           fill: true, // Enable filling the area under the line
           tension: 0.5
@@ -193,8 +193,8 @@
           type: 'line',
           label: 'Precipitation Probability',
           data: precipitation,
-          borderColor: '#0047AB',
-          backgroundColor: '#0047AB',
+          borderColor: '#00347A',
+          backgroundColor: '#00347A',
           borderWidth: 3,
           pointRadius: 0,
           yAxisID: 'y1',
@@ -302,8 +302,8 @@
 
     // Create gradient based on y-axis values
     const tempGradient = ctx.createLinearGradient(0, gradientStart, 0, gradientEnd+10);
-    tempGradient.addColorStop(0, 'rgba(252,204,5, 0.95)'); // Top of the gradient (max temperature)
-    tempGradient.addColorStop(1, 'rgba(252,204,5, 0.01)'); // Bottom of the gradient (min temperature)
+    tempGradient.addColorStop(0, 'rgba(218, 162, 0, 0.95)'); // Rich golden yellow (max temperature)
+    tempGradient.addColorStop(1, 'rgba(228, 178, 0, 0.28)'); // Deeper warm base for e-ink visibility
 
     // Update the chart to apply the gradient
     chart.data.datasets[0].backgroundColor = tempGradient;

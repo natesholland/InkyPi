@@ -225,14 +225,14 @@
   white-space: nowrap;
   font-size: min(2.6dvh, 3.3vw);
   font-weight: bold;
-  color: #0047AB;
+  color: #00347A;
   line-height: 1.1;
 }
 
 .rain-drop-icon {
   width: 0.65em;
   height: 0.85em;
-  fill: #0047AB;
+  fill: #00347A;
   flex-shrink: 0;
 }
 
